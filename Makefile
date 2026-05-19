@@ -1,4 +1,4 @@
-.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top software software-workloads evaluate bitstream clean
+.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top test-baseline software software-workloads evaluate bitstream bitstream-baseline bitstreams analyze-vivado clean
 
 IVERILOG := iverilog
 VVP := vvp
@@ -87,14 +87,29 @@ test-top: software | $(BUILD_DIR)
 		rtl/top/reset_conditioner.sv rtl/top/urbana_rvtrace_top.sv \
 		third_party/picorv32/picorv32.v
 
+test-baseline: software | $(BUILD_DIR)
+	$(IVERILOG) $(SVFLAGS) -s urbana_baseline_top -o $(BUILD_DIR)/urbana_baseline_top.vvp \
+		rtl/core/simple_memory.sv rtl/top/reset_conditioner.sv \
+		rtl/top/urbana_baseline_top.sv third_party/picorv32/picorv32.v
+
 bitstream: software
 	@command -v vivado >/dev/null || { echo "Vivado is required for bitstream generation" >&2; exit 1; }
 	vivado -mode batch -nojournal -nolog -source scripts/run_vivado.tcl
 
+bitstream-baseline: software
+	@command -v vivado >/dev/null || { echo "Vivado is required for bitstream generation" >&2; exit 1; }
+	vivado -mode batch -nojournal -nolog -source scripts/run_vivado_baseline.tcl
+
+bitstreams: bitstream-baseline bitstream
+	python3 tools/analyze_vivado_reports.py
+
+analyze-vivado:
+	python3 tools/analyze_vivado_reports.py
+
 evaluate: software-workloads
 	python3 tools/run_evaluation.py
 
-test: test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top
+test: test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top test-baseline
 
 clean:
 	rm -f $(BUILD_DIR)/*.vvp

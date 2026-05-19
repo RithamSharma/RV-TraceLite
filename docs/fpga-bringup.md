@@ -18,6 +18,8 @@ make bitstream
 
 The batch script writes checkpoints, utilization, timing, DRC, methodology, and the bitstream under `build/vivado/`. Review every critical warning and verify nonnegative post-route slack before programming.
 
+`make bitstreams` also builds `urbana_baseline_top` without RVFI or trace logic and extracts paired utilization/timing data into `results/vivado_comparison.csv`. Use these paired reports for overhead claims; do not compare against unrelated tool settings.
+
 ## Board operation
 
 1. Connect the board's programming/UART USB connector and power it.
