@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.pyc
+*.vcd
+*.bit
+*.jou
+*.log
+.Xil/
