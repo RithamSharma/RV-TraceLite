@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 package rvtrace_pkg;
     localparam int PACKET_BITS  = 128;
     localparam int PACKET_BYTES = 16;

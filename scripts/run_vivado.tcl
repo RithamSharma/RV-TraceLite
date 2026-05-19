@@ -36,5 +36,4 @@ report_drc -file [file join $out_dir post_route_drc.rpt]
 report_methodology -file [file join $out_dir post_route_methodology.rpt]
 write_bitstream -force [file join $out_dir rvtrace_lite_urbana.bit]
 
-set critical_count [llength [get_msg_config -severity {CRITICAL WARNING}]]
 puts "RVTRACE_VIVADO_COMPLETE output=$out_dir"

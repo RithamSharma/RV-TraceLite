@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module trace_packet_encoder #(
     parameter logic [31:0] RESET_PC = 32'h0000_0000,
     parameter int unsigned SYNC_INTERVAL = 256

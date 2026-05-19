@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module retire_classifier (
     input  logic                    retire_valid,
     input  logic [31:0]             retire_pc,

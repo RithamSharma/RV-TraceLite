@@ -44,3 +44,16 @@ make env
 ```
 
 The command inventories required and optional executables and Python modules without installing or modifying them. Documentation review and a clean Git status are the remaining M0 checks.
+
+## Implemented regression
+
+Run the complete verified path with:
+
+```sh
+make test
+make evaluate
+```
+
+The regression includes directed classifier and encoder tests, randomized FIFO testing, UART timing, reset conditioning, Python decoding/framing/report parsing, PicoRV32 retirement-to-image comparison, exact UART-wire decoding, and elaboration of traced and baseline Urbana top levels.
+
+Known Icarus messages are retained rather than hidden: Icarus reports that constant part-select sensitivity in `always_comb` is conservatively expanded to all instruction bits, and it warns that upstream PicoRV32 register-file combinational reads are sensitive to every array word. Neither message indicates a failed check. Vivado warnings must be reviewed independently because Vivado was not available here.

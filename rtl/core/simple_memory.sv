@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module simple_memory #(
     parameter int unsigned WORDS = 1024,
     parameter MEM_FILE = "software/build/trace_demo.hex",

@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module picorv32_rvfi_adapter (
     input  logic        rvfi_valid,
     input  logic [31:0] rvfi_insn,

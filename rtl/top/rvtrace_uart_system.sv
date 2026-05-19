@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module rvtrace_uart_system #(
     parameter MEM_FILE = "software/build/trace_demo.hex",
     parameter int unsigned CLOCK_FREQUENCY = 100_000_000,

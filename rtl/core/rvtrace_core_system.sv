@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module rvtrace_core_system #(
     parameter MEM_FILE = "software/build/trace_demo.hex",
     parameter int unsigned MEMORY_WORDS = 1024

@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module urbana_rvtrace_top #(
     parameter int unsigned CLOCK_FREQUENCY = 100_000_000,
     parameter int unsigned BAUD_RATE = 115_200,

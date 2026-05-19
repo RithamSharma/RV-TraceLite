@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module packet_serializer #(
     parameter int unsigned PACKET_BITS = 128,
     localparam int unsigned PACKET_BYTES = PACKET_BITS / 8,

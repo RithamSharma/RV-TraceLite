@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module trace_fifo #(
     parameter int unsigned WIDTH = 128,
     parameter int unsigned DEPTH = 16,

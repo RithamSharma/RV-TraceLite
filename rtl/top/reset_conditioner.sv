@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module reset_conditioner #(
     parameter int unsigned DEBOUNCE_CYCLES = 1_000_000,
     parameter int unsigned POWER_ON_CYCLES = 1_000_000,
