@@ -28,6 +28,8 @@ The integrated test compares every RVFI instruction against the generated word a
 
 `urbana_rvtrace_top` uses the 100 MHz oscillator directly, synchronizes and debounces button 0, holds reset during power-up, drives the USB-UART TX pin, and exposes heartbeat/activity/overflow/trap status. All logic uses one clock domain. No vendor primitive is required.
 
+The demonstration build also feeds retired control-flow kinds into `trace_event_visualizer`. Its independent 16-entry queue captures fast CPU events and replays them at human-visible speed: branch `0001`, jump `0010`, call `0100`, return `1000`, and trap `1111`. Each pattern is shown for 300 ms followed by a 100 ms dark gap. This display path cannot backpressure or modify retirement or UART tracing; display-queue overflow is sticky and visibly reported as `1010`.
+
 The demo's final illegal instruction intentionally asserts trap. Its observable live trace should match the end-to-end simulation output shown by `make test-e2e`.
 
 ## What each verification layer proves

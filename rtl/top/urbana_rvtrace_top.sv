@@ -12,6 +12,8 @@ module urbana_rvtrace_top #(
 );
     logic reset;
     logic core_trap, trace_overflow, trace_activity, transport_idle;
+    logic visualizer_active, visualizer_overflow;
+    logic [3:0] visualizer_leds;
     logic result_valid;
     logic [31:0] result_value, retired_count, control_flow_count, emitted_packet_count;
     logic [15:0] fifo_high_watermark;
@@ -31,7 +33,9 @@ module urbana_rvtrace_top #(
         .result_valid(result_valid), .result_value(result_value),
         .retired_count(retired_count), .control_flow_count(control_flow_count),
         .emitted_packet_count(emitted_packet_count),
-        .fifo_high_watermark(fifo_high_watermark)
+        .fifo_high_watermark(fifo_high_watermark),
+        .visualizer_leds(visualizer_leds), .visualizer_active(visualizer_active),
+        .visualizer_overflow(visualizer_overflow)
     );
 
     always_ff @(posedge CLK_100MHZ) begin
@@ -41,8 +45,7 @@ module urbana_rvtrace_top #(
             heartbeat_counter <= heartbeat_counter + 1'b1;
     end
 
-    assign LED[0] = heartbeat_counter[25];
-    assign LED[1] = trace_activity;
-    assign LED[2] = trace_overflow;
-    assign LED[3] = core_trap;
+    assign LED = (trace_overflow || visualizer_overflow) ? 4'b1010 :
+                 visualizer_active ? visualizer_leds :
+                 {core_trap, 2'b00, heartbeat_counter[25]};
 endmodule

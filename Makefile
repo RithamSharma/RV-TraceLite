@@ -1,4 +1,4 @@
-.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top test-baseline software software-workloads evaluate bitstream bitstream-baseline bitstreams analyze-vivado program clean
+.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-visualizer test-python test-core test-e2e test-top test-baseline software software-workloads evaluate bitstream bitstream-baseline bitstreams analyze-vivado program clean
 
 IVERILOG := iverilog
 VVP := vvp
@@ -40,6 +40,12 @@ test-reset: | $(BUILD_DIR)
 		rtl/top/reset_conditioner.sv tb/unit/tb_reset_conditioner.sv
 	$(VVP) $(BUILD_DIR)/tb_reset_conditioner.vvp
 
+test-visualizer: | $(BUILD_DIR)
+	$(IVERILOG) $(SVFLAGS) -s tb_trace_event_visualizer -o $(BUILD_DIR)/tb_trace_event_visualizer.vvp \
+		rtl/trace/rvtrace_pkg.sv rtl/top/trace_event_visualizer.sv \
+		tb/unit/tb_trace_event_visualizer.sv
+	$(VVP) $(BUILD_DIR)/tb_trace_event_visualizer.vvp
+
 test-python:
 	python3 -m unittest discover -s tests -v
 
@@ -74,7 +80,8 @@ test-e2e: software | $(BUILD_DIR)
 		rtl/trace/trace_packet_encoder.sv rtl/fifo/trace_fifo.sv \
 		rtl/uart/packet_serializer.sv rtl/uart/uart_tx.sv \
 		rtl/adapters/picorv32_rvfi_adapter.sv rtl/core/simple_memory.sv \
-		rtl/core/rvtrace_core_system.sv rtl/top/rvtrace_uart_system.sv \
+		rtl/core/rvtrace_core_system.sv rtl/top/trace_event_visualizer.sv \
+		rtl/top/rvtrace_uart_system.sv \
 		third_party/picorv32/picorv32.v tb/integration/tb_end_to_end_uart.sv
 	$(VVP) $(BUILD_DIR)/tb_end_to_end_uart.vvp
 	python3 tools/decode_trace.py $(BUILD_DIR)/sim_trace.hex
@@ -86,7 +93,8 @@ test-top: software | $(BUILD_DIR)
 		rtl/trace/trace_packet_encoder.sv rtl/fifo/trace_fifo.sv \
 		rtl/uart/packet_serializer.sv rtl/uart/uart_tx.sv \
 		rtl/adapters/picorv32_rvfi_adapter.sv rtl/core/simple_memory.sv \
-		rtl/core/rvtrace_core_system.sv rtl/top/rvtrace_uart_system.sv \
+		rtl/core/rvtrace_core_system.sv rtl/top/trace_event_visualizer.sv \
+		rtl/top/rvtrace_uart_system.sv \
 		rtl/top/reset_conditioner.sv rtl/top/urbana_rvtrace_top.sv \
 		third_party/picorv32/picorv32.v
 
@@ -118,7 +126,7 @@ program:
 evaluate: software-workloads
 	python3 tools/run_evaluation.py
 
-test: test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top test-baseline
+test: test-classifier test-encoder test-fifo test-uart test-reset test-visualizer test-python test-core test-e2e test-top test-baseline
 
 clean:
 	rm -f $(BUILD_DIR)/*.vvp

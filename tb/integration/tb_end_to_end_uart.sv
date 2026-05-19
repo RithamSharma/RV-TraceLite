@@ -3,6 +3,8 @@ module tb_end_to_end_uart;
     localparam int CLOCKS_PER_BIT=10;
     logic clk=0, reset=1;
     logic uart_tx_out, core_trap, trace_overflow, trace_activity, transport_idle;
+    logic [3:0] visualizer_leds;
+    logic visualizer_active, visualizer_overflow;
     logic result_valid;
     logic [31:0] result_value, retired_count, control_flow_count, emitted_packet_count;
     logic [15:0] fifo_high_watermark;
@@ -71,7 +73,8 @@ module tb_end_to_end_uart;
             @(posedge clk); #1;
             if (core_trap && transport_idle && packet_count == emitted_packet_count) begin
                 $fclose(output_file);
-                if (trace_overflow || overflow_count) $fatal(1, "unexpected trace overflow");
+                if (trace_overflow || overflow_count || visualizer_overflow)
+                    $fatal(1, "unexpected trace or visualizer overflow");
                 if (retired_count != 24 || control_flow_count != 9)
                     $fatal(1, "statistics retired=%0d control=%0d", retired_count, control_flow_count);
                 if (packet_count != 10 || sync_count != 1 || branch_count != 3 ||

@@ -12,6 +12,7 @@ set original_rtl [list \
     [file join $root rtl adapters picorv32_rvfi_adapter.sv] \
     [file join $root rtl core simple_memory.sv] \
     [file join $root rtl core rvtrace_core_system.sv] \
+    [file join $root rtl top trace_event_visualizer.sv] \
     [file join $root rtl top rvtrace_uart_system.sv] \
     [file join $root rtl top reset_conditioner.sv] \
     [file join $root rtl top urbana_rvtrace_top.sv]]

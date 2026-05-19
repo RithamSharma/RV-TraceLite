@@ -18,7 +18,10 @@ module rvtrace_uart_system #(
     output logic [31:0] retired_count,
     output logic [31:0] control_flow_count,
     output logic [31:0] emitted_packet_count,
-    output logic [15:0] fifo_high_watermark
+    output logic [15:0] fifo_high_watermark,
+    output logic [3:0]  visualizer_leds,
+    output logic        visualizer_active,
+    output logic        visualizer_overflow
 );
     import rvtrace_pkg::*;
     localparam int FIFO_COUNT_WIDTH = $clog2(FIFO_DEPTH + 1);
@@ -70,6 +73,16 @@ module rvtrace_uart_system #(
     uart_tx #(.CLOCK_FREQUENCY(CLOCK_FREQUENCY), .BAUD_RATE(BAUD_RATE)) transmitter (
         .clk(clk), .reset(reset), .data_valid(byte_valid), .data_ready(byte_ready),
         .data(byte_data), .tx(uart_tx_out), .busy(uart_busy)
+    );
+
+    trace_event_visualizer #(
+        .DEPTH(16),
+        .SHOW_CYCLES(CLOCK_FREQUENCY * 3 / 10),
+        .GAP_CYCLES(CLOCK_FREQUENCY / 10)
+    ) event_replay (
+        .clk(clk), .reset(reset), .event_valid(retire_valid), .event_kind(event_kind),
+        .leds(visualizer_leds), .replay_active(visualizer_active),
+        .overflow_sticky(visualizer_overflow)
     );
 
     assign trace_activity = encoder_valid || fifo_valid || serializer_active || uart_busy;

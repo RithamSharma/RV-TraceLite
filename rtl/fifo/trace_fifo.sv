@@ -18,7 +18,9 @@ module trace_fifo #(
     output logic                   overflow_attempt,
     output logic                   underflow_attempt
 );
-    logic [WIDTH-1:0] memory [0:DEPTH-1];
+    // Prefer BRAM for the wide FPGA trace buffer. Implementation reports remain
+    // authoritative because Vivado can select distributed RAM for this access pattern.
+    (* ram_style = "block" *) logic [WIDTH-1:0] memory [0:DEPTH-1];
     logic [PTR_WIDTH-1:0] write_pointer;
     logic [PTR_WIDTH-1:0] read_pointer;
     logic push;

@@ -46,3 +46,7 @@ packets=10 trace_bytes=160
 ```
 
 This closes the physical-validation requirement: a bare-metal program executed on the FPGA, retirement-derived packets crossed the real FIFO/serializer/UART path, and the host reconstructed the expected control-flow sequence without packet loss or corruption.
+
+## Video demonstration extension
+
+After the byte-identical capture above, a separate observational LED replay queue was added and programmed on the same board. The current demonstration bitstream hash is `ba826547ebcc5b5fe6e33a4325a96e312197603001530445b0a3581e15466415`. The end-to-end regression confirms that this queue does not change any of the ten UART packets; it only slows copies of the nine control-flow event kinds for visible LED playback.

@@ -27,7 +27,7 @@ The completed Vivado 2026.1 run met timing at 100 MHz and produced both bitstrea
 1. Connect the board's programming/UART USB connector and power it.
 2. Program `build/vivado/rvtrace_lite_urbana.bit` through Vivado Hardware Manager, or run `make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado program`. If multiple XC7S50 devices are connected, pass the Hardware Manager device name as `HW_DEVICE=...`.
 3. Open the enumerated serial device at 115200 baud, 8 data bits, no parity, one stop bit.
-4. LED0 is heartbeat, LED1 trace activity, LED2 trace overflow, and LED3 processor trap.
+4. During event replay, the four LEDs show branch `0001`, jump `0010`, call `0100`, return `1000`, and trap `1111`. A `1010` pattern indicates trace/display overflow. After replay, LED0 is heartbeat and LED3 is the final trap status.
 5. Hold button 0 for at least 10 ms to restart the demo.
 
 The board enumerated as Xilinx JTAG+Serial device `88742923025D`; interface 0 was JTAG and interface 1 (`/dev/ttyUSB1` in the validation run) was the UART. Prefer the stable `/dev/serial/by-id/...-if01-port0` link rather than assuming the numeric device name. The physical capture and decoded output are recorded in `results/hardware-validation.md`.
