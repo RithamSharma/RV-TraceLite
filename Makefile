@@ -1,4 +1,4 @@
-.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top software bitstream clean
+.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top software software-workloads evaluate bitstream clean
 
 IVERILOG := iverilog
 VVP := vvp
@@ -42,6 +42,9 @@ test-python:
 
 software:
 	python3 tools/build_demo_image.py
+
+software-workloads:
+	python3 tools/build_workloads.py
 
 software-gnu:
 	@mkdir -p software/build
@@ -87,6 +90,9 @@ test-top: software | $(BUILD_DIR)
 bitstream: software
 	@command -v vivado >/dev/null || { echo "Vivado is required for bitstream generation" >&2; exit 1; }
 	vivado -mode batch -nojournal -nolog -source scripts/run_vivado.tcl
+
+evaluate: software-workloads
+	python3 tools/run_evaluation.py
 
 test: test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top
 

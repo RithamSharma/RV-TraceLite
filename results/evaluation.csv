@@ -1,0 +1,4 @@
+workload,retired_instructions,control_flow_events,raw_retirement_bytes,trace_packets,trace_bytes,compression_ratio_raw_over_trace,packets_per_1000_retired,fifo_high_watermark,trace_overflow,trace_stall_cycles,program_result,lut_overhead,ff_overhead,bram_overhead,fmax_without_trace_mhz,fmax_with_trace_mhz
+sequential,67,1,804,2,32,25.125,29.850746268656717,1,0,0,64,,,,,
+branch_heavy,44,21,528,22,352,1.5,500.0,21,0,0,20,,,,,
+call_heavy,40,26,480,27,432,1.1111111111111112,675.0,26,0,0,12,,,,,
