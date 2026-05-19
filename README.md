@@ -8,7 +8,7 @@ The trace design is an original, processor-independent prototype inspired by ins
 
 The complete simulation-to-bitstream design is implemented and self-checking. PicoRV32 executes a nested-call/branch demo; RVTrace-Lite emits fixed-width packets through a FIFO and 8-N-1 UART; the exact simulated wire bytes decode in Python. The supplied Urbana pins are captured in a reduced XDC, and Vivado 2026.1 successfully builds both the traced and baseline designs for `xc7s50csga324-1`.
 
-The traced design meets the 100 MHz constraint with +2.704 ns post-route setup slack, +0.056 ns hold slack, zero timing failures, zero unrouted nets, and zero DRC violations. Measured paired utilization is recorded in [the Vivado results](results/vivado-results.md). Physical programming and live UART capture remain pending because no Urbana board is currently visible to the host.
+The traced design meets the 100 MHz constraint with +2.704 ns post-route setup slack, +0.056 ns hold slack, zero timing failures, zero unrouted nets, and zero DRC violations. Measured paired utilization is recorded in [the Vivado results](results/vivado-results.md). The bitstream was programmed into an Urbana board and its physical 160-byte UART output decoded into the expected ten-event trace; see [the hardware validation](results/hardware-validation.md).
 
 Start with [the implementation guide](docs/implementation-guide.md), [packet specification](docs/packet-format.md), and [FPGA bring-up guide](docs/fpga-bringup.md).
 

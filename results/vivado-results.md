@@ -1,6 +1,6 @@
 # Vivado implementation results
 
-These measurements come from paired non-project-mode Vivado 2026.1 implementation runs on 2026-08-10. Both designs target `xc7s50csga324-1`, use the same Urbana pin constraints, program image, 100 MHz clock constraint, and implementation commands. The baseline omits RVFI and all trace transport logic; the traced design includes RVFI, classifier, encoder, FIFO, serializer, and UART.
+These measurements come from paired non-project-mode Vivado 2026.1 implementation runs, most recently repeated on 2026-08-11 after physical UART validation corrected the bridge-facing pin direction. Both designs target `xc7s50csga324-1`, use the same Urbana pin constraints, program image, 100 MHz clock constraint, and implementation commands. The baseline omits RVFI and all trace transport logic; the traced design includes RVFI, classifier, encoder, FIFO, serializer, and UART.
 
 | Metric | Baseline | RVTrace-Lite | Overhead |
 |---|---:|---:|---:|
@@ -16,7 +16,7 @@ The traced methodology report contains three `SYNTH-6` warnings: each inferred b
 
 Generated bitstream SHA-256 values:
 
-- Traced: `645a0e52f874d2bc086a23f61993d8d053db01abcd6912d74d880794b4dde9d0`
-- Baseline: `a40b15876acad45cf6e03778141a601899c2a3bacf4a485ecd7317db3c2a90d6`
+- Traced: `c3fdbff0f23a014b6c197359bf2105698ba51c54bcd227b6a653c99511e7767d`
+- Baseline: `4e343e99bfaf7beb1e34ac97eccf696bc6eb3c71e4d6eb0333cc349314d422b7`
 
 Raw reports and bitstreams are generated under `build/vivado/` and `build/vivado_baseline/`. The machine-readable paired result is `results/vivado_comparison.csv`.

@@ -5,11 +5,12 @@
 set_property -dict {PACKAGE_PIN N15 IOSTANDARD LVCMOS33} [get_ports {CLK_100MHZ}]
 create_clock -period 10.000 -name CLK_100MHZ [get_ports {CLK_100MHZ}]
 
-# Pushbutton BTN[0], active-high assumption; reset_conditioner synchronizes it.
+# Pushbutton BTN[0], documented active-high; reset_conditioner synchronizes it.
 set_property -dict {PACKAGE_PIN J2 IOSTANDARD LVCMOS25} [get_ports {BTN0}]
 
-# USB programming/UART bridge transmit path: FPGA UART_TXD -> host RX.
-set_property -dict {PACKAGE_PIN B16 IOSTANDARD LVCMOS33} [get_ports {UART_TXD}]
+# The master-XDC names are from the FTDI bridge's perspective. UART_RXD on A16
+# is the bridge receive input, so this is the FPGA-to-host transmit path.
+set_property -dict {PACKAGE_PIN A16 IOSTANDARD LVCMOS33} [get_ports {UART_TXD}]
 
 # Status LEDs: heartbeat, activity, overflow, trap.
 set_property -dict {PACKAGE_PIN C13 IOSTANDARD LVCMOS33} [get_ports {LED[0]}]

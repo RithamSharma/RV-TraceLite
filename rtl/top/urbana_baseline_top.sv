@@ -4,6 +4,7 @@ module urbana_baseline_top #(
 ) (
     input  logic       CLK_100MHZ,
     input  logic       BTN0,
+    // Logical FPGA TX; constrained to the FTDI bridge's UART_RXD net (A16).
     output logic       UART_TXD,
     output logic [3:0] LED
 );
