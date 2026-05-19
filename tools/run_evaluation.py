@@ -20,7 +20,8 @@ SOURCES = [
     "rtl/trace/trace_packet_encoder.sv", "rtl/fifo/trace_fifo.sv",
     "rtl/uart/packet_serializer.sv", "rtl/uart/uart_tx.sv",
     "rtl/adapters/picorv32_rvfi_adapter.sv", "rtl/core/simple_memory.sv",
-    "rtl/core/rvtrace_core_system.sv", "rtl/top/rvtrace_uart_system.sv",
+    "rtl/core/rvtrace_core_system.sv", "rtl/top/trace_event_visualizer.sv",
+    "rtl/top/rvtrace_uart_system.sv",
     "third_party/picorv32/picorv32.v", "tb/integration/tb_evaluation.sv",
 ]
 

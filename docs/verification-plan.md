@@ -4,7 +4,7 @@
 
 Every RTL milestone uses an executable, self-checking testbench with explicit pass/fail output. Waveforms are diagnostic evidence, not the correctness criterion. Directed tests establish ISA and boundary semantics; randomized tests explore handshake sequences, FIFO wraparound, resets, and event ordering. Integration tests pass exact bytes between RTL simulation and Python rather than recreating them manually.
 
-A small reference model will transform retirement records into expected classifications and, later, packets. Scoreboards compare accepted input events with accepted outputs. Assertions or equivalent procedural checks cover:
+Reference models transform retirement records into expected classifications and packets. Scoreboards compare accepted input events with accepted outputs. Assertions or equivalent procedural checks cover:
 
 - output packet stability while `valid && !ready`;
 - no FIFO write when full and no read when empty;
@@ -35,7 +35,7 @@ A small reference model will transform retirement records into expected classifi
 - Generated reports and measurements identify their source command and configuration.
 - Hardware claims require a saved report or capture; analytical estimates are labeled as estimates.
 
-## Milestone 0 evidence
+## Environment check
 
 Run:
 
@@ -43,7 +43,7 @@ Run:
 make env
 ```
 
-The command inventories required and optional executables and Python modules without installing or modifying them. Documentation review and a clean Git status are the remaining M0 checks.
+The command inventories required and optional executables and Python modules without installing or modifying them.
 
 ## Implemented regression
 
@@ -56,4 +56,4 @@ make evaluate
 
 The regression includes directed classifier and encoder tests, randomized FIFO testing, UART timing, reset conditioning, Python decoding/framing/report parsing, PicoRV32 retirement-to-image comparison, exact UART-wire decoding, and elaboration of traced and baseline Urbana top levels.
 
-Known Icarus messages are retained rather than hidden: Icarus reports that constant part-select sensitivity in `always_comb` is conservatively expanded to all instruction bits, and it warns that upstream PicoRV32 register-file combinational reads are sensitive to every array word. Neither message indicates a failed check. Vivado warnings must be reviewed independently because Vivado was not available here.
+Known Icarus messages are retained rather than hidden: Icarus reports that constant part-select sensitivity in `always_comb` is conservatively expanded to all instruction bits, and it warns that upstream PicoRV32 register-file combinational reads are sensitive to every array word. Neither message indicates a failed check. Vivado results and reviewed implementation warnings are recorded in `results/vivado-results.md`.

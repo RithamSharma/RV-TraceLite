@@ -31,13 +31,13 @@ make evaluate
 The end-to-end test also prints the decoded simulated trace. For FPGA generation:
 
 ```sh
-make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado bitstreams
+make VIVADO=/path/to/vivado bitstreams
 ```
 
 With the powered Urbana board connected, program the traced image with:
 
 ```sh
-make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado program
+make VIVADO=/path/to/vivado program
 ```
 
 For live reception after programming the board, install pyserial and pass the actual enumerated device:

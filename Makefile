@@ -129,4 +129,5 @@ evaluate: software-workloads
 test: test-classifier test-encoder test-fifo test-uart test-reset test-visualizer test-python test-core test-e2e test-top test-baseline
 
 clean:
-	rm -f $(BUILD_DIR)/*.vvp
+	rm -rf build software/build tests/__pycache__ tools/__pycache__ .Xil
+	rm -f clockInfo.txt

@@ -21,9 +21,9 @@ Each event is displayed for 300 ms, followed by a 100 ms dark gap. The supplied 
 2. Start the live receiver before resetting the FPGA:
 
    ```sh
-   cd /home/rithams/Tra
+   cd /path/to/rvtrace-lite
    python3 tools/serial_trace.py \
-     /dev/serial/by-id/usb-Xilinx_JTAG+Serial_88742923025D-if01-port0 \
+     /dev/your-uart-device \
      --baud 115200
    ```
 
@@ -34,7 +34,7 @@ Each event is displayed for 300 ms, followed by a 100 ms dark gap. The supplied 
 If the board has lost power, program it first with:
 
 ```sh
-make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado program
+make VIVADO=/path/to/vivado program
 ```
 
 The LED queue is observational. It cannot stall the processor, change trace packets, or conceal display loss; a full display queue sets the explicit `1010` overflow indication.

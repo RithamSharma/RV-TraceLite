@@ -11,6 +11,8 @@
 module tb_evaluation;
     logic clk=0, reset=1;
     logic uart_tx_out, core_trap, trace_overflow, trace_activity, transport_idle, result_valid;
+    logic visualizer_active, visualizer_overflow;
+    logic [3:0] visualizer_leds;
     logic [31:0] result_value, retired_count, control_flow_count, emitted_packet_count;
     logic [15:0] fifo_high_watermark;
     int cycles;
