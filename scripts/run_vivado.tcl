@@ -16,8 +16,16 @@ set original_rtl [list \
     [file join $root rtl top reset_conditioner.sv] \
     [file join $root rtl top urbana_rvtrace_top.sv]]
 
-read_verilog -sv $original_rtl
-read_verilog -define RISCV_FORMAL [file join $root third_party picorv32 picorv32.v]
+set picorv32_source [file join $root third_party picorv32 picorv32.v]
+set picorv32_wrapper [file join $out_dir picorv32_rvfi_compile.sv]
+set wrapper_file [open $picorv32_wrapper w]
+puts $wrapper_file {`define RISCV_FORMAL}
+puts $wrapper_file [format {`include "%s"} $picorv32_source]
+close $wrapper_file
+
+# Vivado 2026.1 accepts preprocessor definitions only in compile-unit mode.
+# A generated wrapper keeps the upstream source untouched while exposing RVFI.
+read_verilog -sv [concat $original_rtl [list $picorv32_wrapper]]
 read_xdc [file join $root constraints urbana_rvtrace.xdc]
 
 synth_design -top urbana_rvtrace_top -part xc7s50csga324-1

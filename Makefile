@@ -1,10 +1,13 @@
-.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top test-baseline software software-workloads evaluate bitstream bitstream-baseline bitstreams analyze-vivado clean
+.PHONY: env test test-classifier test-encoder test-fifo test-uart test-reset test-python test-core test-e2e test-top test-baseline software software-workloads evaluate bitstream bitstream-baseline bitstreams analyze-vivado program clean
 
 IVERILOG := iverilog
 VVP := vvp
 SVFLAGS := -g2012 -Wall
 BUILD_DIR := build
 RISCV_PREFIX ?= riscv64-unknown-elf-
+VIVADO ?= vivado
+BITSTREAM ?= $(BUILD_DIR)/vivado/rvtrace_lite_urbana.bit
+HW_DEVICE ?=
 
 env:
 	@bash scripts/check_environment.sh
@@ -93,18 +96,24 @@ test-baseline: software | $(BUILD_DIR)
 		rtl/top/urbana_baseline_top.sv third_party/picorv32/picorv32.v
 
 bitstream: software
-	@command -v vivado >/dev/null || { echo "Vivado is required for bitstream generation" >&2; exit 1; }
-	vivado -mode batch -nojournal -nolog -source scripts/run_vivado.tcl
+	@command -v "$(VIVADO)" >/dev/null || { echo "Vivado is required; set VIVADO=/path/to/vivado" >&2; exit 1; }
+	"$(VIVADO)" -mode batch -nojournal -nolog -source scripts/run_vivado.tcl
 
 bitstream-baseline: software
-	@command -v vivado >/dev/null || { echo "Vivado is required for bitstream generation" >&2; exit 1; }
-	vivado -mode batch -nojournal -nolog -source scripts/run_vivado_baseline.tcl
+	@command -v "$(VIVADO)" >/dev/null || { echo "Vivado is required; set VIVADO=/path/to/vivado" >&2; exit 1; }
+	"$(VIVADO)" -mode batch -nojournal -nolog -source scripts/run_vivado_baseline.tcl
 
 bitstreams: bitstream-baseline bitstream
 	python3 tools/analyze_vivado_reports.py
 
 analyze-vivado:
 	python3 tools/analyze_vivado_reports.py
+
+program:
+	@test -f "$(BITSTREAM)" || { echo "Missing bitstream: $(BITSTREAM)" >&2; exit 1; }
+	@command -v "$(VIVADO)" >/dev/null || { echo "Vivado is required; set VIVADO=/path/to/vivado" >&2; exit 1; }
+	"$(VIVADO)" -mode batch -nojournal -nolog -source scripts/program_urbana.tcl \
+		-tclargs "$(BITSTREAM)" "$(HW_DEVICE)"
 
 evaluate: software-workloads
 	python3 tools/run_evaluation.py

@@ -43,15 +43,23 @@ def main():
     trace = utilization(trace_dir / "post_route_utilization.rpt")
     row = {
         "metric": "post_route",
+        "constraint_clock_mhz": 100.0,
         **{f"baseline_{key}": value for key, value in base.items()},
         **{f"trace_{key}": value for key, value in trace.items()},
         **{f"overhead_{key}": trace[key] - base[key] for key in base},
+        **{
+            f"overhead_{key}_percent":
+            round(100.0 * (trace[key] - base[key]) / base[key], 6)
+            for key in base
+        },
         "baseline_wns_ns": worst_slack(base_dir / "post_route_timing.rpt"),
         "trace_wns_ns": worst_slack(trace_dir / "post_route_timing.rpt"),
     }
     output = ROOT / "results" / "vivado_comparison.csv"
     with output.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=row.keys()); writer.writeheader(); writer.writerow(row)
+        writer = csv.DictWriter(handle, fieldnames=row.keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerow(row)
     print(output)
 
 

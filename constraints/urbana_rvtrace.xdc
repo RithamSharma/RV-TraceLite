@@ -17,6 +17,12 @@ set_property -dict {PACKAGE_PIN C14 IOSTANDARD LVCMOS33} [get_ports {LED[1]}]
 set_property -dict {PACKAGE_PIN D14 IOSTANDARD LVCMOS33} [get_ports {LED[2]}]
 set_property -dict {PACKAGE_PIN D15 IOSTANDARD LVCMOS33} [get_ports {LED[3]}]
 
+# BTN0 is asynchronous and terminates in the explicitly tagged synchronizer.
+# UART and LEDs have no external synchronous capture clock, so input/output
+# delay constraints do not apply to these board-facing asynchronous signals.
+set_false_path -from [get_ports {BTN0}]
+set_false_path -to [get_ports {UART_TXD LED[*]}]
+
 set_property CFGBVS VCCO [current_design]
 set_property CONFIG_VOLTAGE 3.3 [current_design]
 set_property BITSTREAM.Config.SPI_buswidth 4 [current_design]

@@ -6,9 +6,9 @@ The trace design is an original, processor-independent prototype inspired by ins
 
 ## Current status
 
-The complete simulation-to-UART design is implemented and self-checking. PicoRV32 executes a nested-call/branch demo; RVTrace-Lite emits fixed-width packets through a FIFO and 8-N-1 UART; the exact simulated wire bytes decode in Python. The supplied Urbana pins are captured in a reduced XDC and paired Vivado batch scripts build the traced and baseline designs.
+The complete simulation-to-bitstream design is implemented and self-checking. PicoRV32 executes a nested-call/branch demo; RVTrace-Lite emits fixed-width packets through a FIFO and 8-N-1 UART; the exact simulated wire bytes decode in Python. The supplied Urbana pins are captured in a reduced XDC, and Vivado 2026.1 successfully builds both the traced and baseline designs for `xc7s50csga324-1`.
 
-Vivado and a connected FPGA are not available in the current development environment, so bitstream generation, post-route measurements, programming, and a physical UART capture remain hardware-side steps. No FPGA measurement is invented.
+The traced design meets the 100 MHz constraint with +2.704 ns post-route setup slack, +0.056 ns hold slack, zero timing failures, zero unrouted nets, and zero DRC violations. Measured paired utilization is recorded in [the Vivado results](results/vivado-results.md). Physical programming and live UART capture remain pending because no Urbana board is currently visible to the host.
 
 Start with [the implementation guide](docs/implementation-guide.md), [packet specification](docs/packet-format.md), and [FPGA bring-up guide](docs/fpga-bringup.md).
 
@@ -29,7 +29,13 @@ make evaluate
 The end-to-end test also prints the decoded simulated trace. For FPGA generation:
 
 ```sh
-make bitstreams
+make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado bitstreams
+```
+
+With the powered Urbana board connected, program the traced image with:
+
+```sh
+make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado program
 ```
 
 For live reception after programming the board, install pyserial and pass the actual enumerated device:

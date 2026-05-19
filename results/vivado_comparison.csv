@@ -1,0 +1,2 @@
+metric,constraint_clock_mhz,baseline_slice_luts,baseline_slice_registers,baseline_block_ram_tiles,trace_slice_luts,trace_slice_registers,trace_block_ram_tiles,overhead_slice_luts,overhead_slice_registers,overhead_block_ram_tiles,overhead_slice_luts_percent,overhead_slice_registers_percent,overhead_block_ram_tiles_percent,baseline_wns_ns,trace_wns_ns
+post_route,100.0,849.0,514.0,1.0,1126.0,893.0,3.0,277.0,379.0,2.0,32.62662,73.735409,200.0,3.241,2.704

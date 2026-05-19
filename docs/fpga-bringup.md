@@ -13,17 +13,19 @@ Install Vivado with Spartan-7 device support, initialize the submodule, and run:
 ```sh
 git submodule update --init
 make software
-make bitstream
+make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado bitstreams
 ```
 
 The batch script writes checkpoints, utilization, timing, DRC, methodology, and the bitstream under `build/vivado/`. Review every critical warning and verify nonnegative post-route slack before programming.
 
 `make bitstreams` also builds `urbana_baseline_top` without RVFI or trace logic and extracts paired utilization/timing data into `results/vivado_comparison.csv`. Use these paired reports for overhead claims; do not compare against unrelated tool settings.
 
+The completed Vivado 2026.1 run met timing at 100 MHz and produced both bitstreams. Exact utilization, slack, hashes, and report checks are in `results/vivado-results.md`.
+
 ## Board operation
 
 1. Connect the board's programming/UART USB connector and power it.
-2. Program `build/vivado/rvtrace_lite_urbana.bit` through Vivado Hardware Manager.
+2. Program `build/vivado/rvtrace_lite_urbana.bit` through Vivado Hardware Manager, or run `make VIVADO=/home/rithams/Vivado/2026.1/Vivado/bin/vivado program`. If multiple XC7S50 devices are connected, pass the Hardware Manager device name as `HW_DEVICE=...`.
 3. Open the enumerated serial device at 115200 baud, 8 data bits, no parity, one stop bit.
 4. LED0 is heartbeat, LED1 trace activity, LED2 trace overflow, and LED3 processor trap.
 5. Hold button 0 for at least 10 ms to restart the demo.

@@ -9,7 +9,7 @@ module reset_conditioner #(
     input  logic asynchronous_button,
     output logic reset
 );
-    logic [1:0] synchronizer = 2'b11;
+    (* ASYNC_REG = "TRUE" *) logic [1:0] synchronizer = 2'b11;
     logic debounced_button = 1'b0;
     logic [DB_WIDTH-1:0] debounce_counter = '0;
     logic [POR_WIDTH-1:0] power_on_counter = '0;

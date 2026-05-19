@@ -12,4 +12,4 @@ The workloads are:
 
 Results are written to `results/evaluation.csv` and plotted in `results/compression_ratio.png`. Trace stall cycles are zero by architecture: the observer has no retirement-ready path. A zero does **not** imply guaranteed losslessness; the overflow flag is separately checked.
 
-FPGA resource overhead and maximum-frequency columns remain blank until paired Vivado baseline/trace synthesis and implementation runs are available. They must never be filled from simulation or estimates.
+Paired Vivado 2026.1 baseline/trace implementation results are now available in `results/vivado_comparison.csv` and summarized in `results/vivado-results.md`. They establish resource overhead and successful operation at the constrained 100 MHz clock. They do not establish a maximum clock frequency because no frequency sweep was performed.
