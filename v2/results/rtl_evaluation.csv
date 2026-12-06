@@ -1,0 +1,9 @@
+workload,retired,pc_only_bytes,full_retirement_bytes,wire_bytes,bytes_per_retired,pc_compression,full_compression,fifo_depth,fifo_high_watermark,dropped_retirements,overflow,byte_period_cycles,cycles,decoded_retirements,lossless,program_result
+sequential,67,268,804,46,0.68657,5.82609,17.47826,64,1,0,0,1,312,67,True,64
+branch_heavy,44,176,528,34,0.77273,5.17647,15.52941,64,1,0,0,1,278,44,True,20
+call_heavy,40,160,480,223,5.575,0.71749,2.15247,64,2,0,0,1,263,40,True,12
+crc32,306,1224,3672,129,0.42157,9.48837,28.46512,64,1,0,0,1,2081,306,True,2943190994
+sorting,393,1572,4716,168,0.42748,9.35714,28.07143,64,1,0,0,1,2175,393,True,54481005
+recursion,411,1644,4932,476,1.15815,3.45378,10.36134,64,1,0,0,1,2265,411,True,8
+matmul,395,1580,4740,225,0.56962,7.02222,21.06667,64,1,0,0,1,2429,395,True,59015
+overflow_stress,40,160,480,79,1.975,2.02532,6.07595,2,2,27,1,100,7901,13,False,12
