@@ -1,0 +1,4 @@
+workload,retired,pc_only_bytes,full_retirement_bytes,v1_wire_bytes,v2_model_wire_bytes,v2_model_bytes_per_retired,pc_compression,full_compression,decoded_retirements,program_result
+sequential,67,268,804,32,46,0.68657,5.82609,17.47826,67,64
+branch_heavy,44,176,528,352,34,0.77273,5.17647,15.52941,44,20
+call_heavy,40,160,480,432,223,5.575,0.71749,2.15247,40,12
